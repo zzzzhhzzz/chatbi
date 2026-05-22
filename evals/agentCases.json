@@ -1,0 +1,124 @@
+[
+  {
+    "name": "regional anomaly with inherited east filter",
+    "input": {
+      "message": "为什么华东下滑？"
+    },
+    "expect": {
+      "intent": "anomaly_breakdown",
+      "appliedFilters": {
+        "region": "east"
+      },
+      "tracePlanIncludes": ["explain_anomaly"],
+      "replyIncludes": ["华东"]
+    }
+  },
+  {
+    "name": "product driver follow-up after anomaly",
+    "prelude": [
+      {
+        "message": "为什么华东下滑？"
+      }
+    ],
+    "input": {
+      "message": "华东哪个产品线影响最大？"
+    },
+    "expect": {
+      "intent": "product_driver_analysis",
+      "appliedFilters": {
+        "region": "east"
+      },
+      "tracePlanIncludes": ["rank_dimension_drivers"],
+      "evidencePaths": ["topDrivers.0.label", "queryPlan.current.sql"],
+      "replyIncludes": ["BI Studio"]
+    }
+  },
+  {
+    "name": "region conversion ranking broadens previous region context",
+    "prelude": [
+      {
+        "message": "为什么华东下滑？"
+      }
+    ],
+    "input": {
+      "message": "哪个区域线上转化更高？"
+    },
+    "expect": {
+      "intent": "region_conversion_ranking",
+      "appliedFilters": {
+        "channel": "online"
+      },
+      "tracePlanIncludes": ["broaden_region_filter", "rank_dimension_metric"],
+      "evidencePaths": ["rankings.0.label", "queryPlan.sql"],
+      "replyIncludes": ["转化率"]
+    }
+  },
+  {
+    "name": "overview reset clears inherited filters",
+    "prelude": [
+      {
+        "message": "为什么华东下滑？"
+      }
+    ],
+    "input": {
+      "message": "回到销售总览"
+    },
+    "expect": {
+      "intent": "overview",
+      "appliedFilters": {},
+      "tracePlanIncludes": ["render_overview_dashboard"],
+      "replyIncludes": ["整体销售"]
+    }
+  },
+  {
+    "name": "save request preserves dashboard",
+    "input": {
+      "message": "保存当前 dashboard"
+    },
+    "expect": {
+      "intent": "save_request",
+      "dashboardOperation": "keep",
+      "tracePlanIncludes": ["handoff_to_save_dashboard_api"],
+      "evidencePaths": ["saveTarget.endpoint"],
+      "replyIncludes": ["保存"]
+    }
+  },
+  {
+    "name": "product chart context disambiguates short question",
+    "input": {
+      "message": "哪个影响最大？",
+      "selected_chart_id": "chart-product"
+    },
+    "expect": {
+      "intent": "product_driver_analysis",
+      "selectedChart": "chart-product",
+      "tracePlanIncludes": ["rank_dimension_drivers"],
+      "evidencePaths": ["queryPlan.current.sql"]
+    }
+  },
+  {
+    "name": "unsupported non-sales domain degrades gracefully",
+    "input": {
+      "message": "帮我分析研发招聘效率"
+    },
+    "expect": {
+      "intent": "unsupported",
+      "dashboardOperation": "keep",
+      "tracePlanIncludes": ["check_domain_boundary"],
+      "replyIncludes": ["只支持销售经营分析域"]
+    }
+  },
+  {
+    "name": "ambiguous analysis asks for clarification",
+    "input": {
+      "message": "帮我看看哪里有问题"
+    },
+    "expect": {
+      "intent": "clarify",
+      "dashboardOperation": "keep",
+      "tracePlanIncludes": ["clarify"],
+      "evidencePaths": ["reason"],
+      "replyIncludes": ["指标"]
+    }
+  }
+]

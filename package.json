@@ -1,0 +1,12 @@
+{
+  "name": "chatbi-superset-agent-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Superset Agent Mode demo with zero-dependency Node server and static frontend.",
+  "scripts": {
+    "eval": "node scripts/evaluateAgent.js",
+    "start": "node server.js",
+    "smoke": "node scripts/agentSmoke.js",
+    "test": "node --test tests/*.js"
+  }
+}

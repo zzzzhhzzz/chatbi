@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__MiniMax__web_search",
+      "Bash(npm view:*)",
+      "Bash(brew info:*)",
+      "Bash(npm test:*)",
+      "Bash(xxd)",
+      "Bash(perl:*)",
+      "Bash(python3:*)",
+      "Read(//Users/mac/.claude/plugins/cache/minimax-skills/minimax-skills/1.0.0/skills/minimax-docx/**)",
+      "Bash(bash scripts/setup.sh --minimal)",
+      "Bash(pip3 install:*)",
+      "Bash(git config:*)",
+      "Bash(git init:*)",
+      "Bash(gh auth:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}
