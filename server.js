@@ -72,7 +72,7 @@ function readRequestBody(request) {
 
 function handleStatic(request, response) {
   const urlPath = request.url.split("?")[0];
-  const safePath = urlPath === "/" ? "/index.html" : urlPath;
+  const safePath = urlPath === "/" ? "index.html" : urlPath.replace(/^\/+/, "");
   const resolvedPath = path.resolve(PUBLIC_DIR, safePath);
 
   if (!resolvedPath.startsWith(path.resolve(PUBLIC_DIR))) {

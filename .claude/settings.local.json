@@ -14,7 +14,19 @@
       "Bash(git config:*)",
       "Bash(git init:*)",
       "Bash(gh auth:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git rm:*)",
+      "Bash(git commit:*)",
+      "Bash(gh repo:*)",
+      "Bash(git branch:*)",
+      "Bash(git remote:*)",
+      "Bash(git push:*)",
+      "Bash(npm start:*)",
+      "Bash(curl -s http://127.0.0.1:8000/api/v1/demo/bootstrap)",
+      "Bash(curl -s -X POST http://127.0.0.1:8123/api/v1/agent/chat -H 'Content-Type: application/json' -d '{\"message\": \"华东哪个产品线影响最大？\"}')",
+      "Bash(curl -s http://127.0.0.1:8123/api/v1/agent/capabilities)",
+      "Bash(curl -s http://127.0.0.1:8123/)",
+      "Bash(node:*)"
     ]
   }
 }
